@@ -33,4 +33,19 @@ defmodule AshPostgres.TimestamptzUsec do
   def storage_type(_constraints) do
     :"timestamptz(6)"
   end
+
+  @impl true
+  def operator_overloads do
+    %{
+      :<= => %{
+        [__MODULE__, __MODULE__] => __MODULE__,
+        [__MODULE__, :datetime] => Ash.Type.Boolean,
+        [:datetime, __MODULE__] => Ash.Type.Boolean,
+        [__MODULE__, :utc_datetime] => Ash.Type.Boolean,
+        [:utc_datetime, __MODULE__] => Ash.Type.Boolean,
+        [__MODULE__, :utc_datetime_usec] => Ash.Type.Boolean,
+        [:utc_datetime_usec, __MODULE__] => Ash.Type.Boolean
+      }
+    }
+  end
 end
